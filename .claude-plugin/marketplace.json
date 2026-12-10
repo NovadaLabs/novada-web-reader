@@ -1,0 +1,15 @@
+{
+  "name": "novada-web-reader",
+  "description": "Novada plugin marketplace for Claude Code.",
+  "owner": {
+    "name": "NovadaLabs",
+    "email": "support@novada.com"
+  },
+  "plugins": [
+    {
+      "name": "novada-web-reader",
+      "source": "./plugins/novada-web-reader",
+      "description": "Read public web pages as clean markdown, read several pages from one site section, list a site's URLs, and check your Novada account balance. Plain HTTP fetches by Novada's hosted server, OAuth sign-in."
+    }
+  ]
+}

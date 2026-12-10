@@ -1,0 +1,21 @@
+{
+  "name": "novada-web-reader",
+  "version": "0.1.0",
+  "description": "Read public web pages as clean markdown, read several pages from one site section, list a site's URLs, and check your Novada account balance. Plain HTTP fetches by Novada's hosted server, OAuth sign-in.",
+  "author": {
+    "name": "Novada",
+    "email": "support@novada.com",
+    "url": "https://www.novada.com"
+  },
+  "homepage": "https://www.novada.com",
+  "license": "MIT",
+  "keywords": [
+    "web-reader",
+    "markdown",
+    "web-pages",
+    "sitemap",
+    "mcp"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://novada.com/privacy"
+}
