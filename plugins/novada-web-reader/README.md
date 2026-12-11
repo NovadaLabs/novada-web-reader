@@ -10,7 +10,8 @@ registers that remote connection, and you sign in with your own Novada account.
 Pages are fetched with a plain HTTP request made by Novada's server. The request
 identifies itself with one fixed User-Agent and does not run JavaScript. A page
 that refuses automated requests, or that needs JavaScript to show its content,
-is reported as unreadable (see "When something fails" below).
+usually comes back as "could not be read with a plain fetch" (see "When
+something fails" below).
 
 ## Tools (4)
 
@@ -70,8 +71,10 @@ also accepts the API key as a `Bearer` token in the `Authorization` header.
 - **A page cannot be read.** Some sites refuse automated requests (for example
   with HTTP 403 or 429, or a challenge page instead of content), and some pages
   only show their content after running JavaScript. This plugin does not work
-  around either. The tool returns a short message saying the page could not be
-  read with a plain fetch, and Claude tells you so. Open such pages yourself.
+  around either. Usually the tool returns a short message saying the page could
+  not be read with a plain fetch, and Claude tells you so. Spotting a block page
+  is not perfect: now and then one comes back as ordinary text, so check that
+  the content is what you expected. Open such pages yourself.
 - **Pages behind a login.** The server sends none of your cookies or site
   credentials, so content that needs a login is not visible.
 - **Private addresses.** Only public `http` and `https` addresses are read.

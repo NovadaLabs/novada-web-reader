@@ -10,8 +10,9 @@ at `https://mcp.novada.com/claude/mcp`, which offers four read-only tools:
 - `novada_account` — show your Novada wallet balance or wallet usage history
 
 Pages are fetched with a plain HTTP request made by Novada's server. Pages that
-refuse automated requests or need JavaScript to show their content are reported
-as unreadable.
+refuse automated requests or need JavaScript to show their content usually come
+back as "could not be read with a plain fetch"; now and then a block page comes
+back as ordinary text, so check the content.
 
 ## Install
 
