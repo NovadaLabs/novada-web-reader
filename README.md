@@ -7,7 +7,7 @@ at `https://mcp.novada.com/claude/mcp`, which offers four read-only tools:
 - `novada_extract` — read one web page as clean markdown
 - `novada_crawl` — read several pages under one site or section
 - `novada_map` — list a site's URLs without reading the pages
-- `novada_account` — show your Novada account balance and plan
+- `novada_account` — show your Novada wallet balance or wallet usage history
 
 Pages are fetched with a plain HTTP request made by Novada's server. Pages that
 refuse automated requests or need JavaScript to show their content are reported

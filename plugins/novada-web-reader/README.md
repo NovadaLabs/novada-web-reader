@@ -3,9 +3,9 @@
 Novada Web Reader lets Claude read public web pages. It connects Claude to one
 remote MCP server that Novada operates at `https://mcp.novada.com/claude/mcp` and
 offers four read-only tools: read one page, read several pages from one site
-section, list a site's URLs, and show your Novada account balance. The plugin
-ships no local code and starts no local process. It only registers that remote
-connection, and you sign in with your own Novada account.
+section, list a site's URLs, and show your Novada wallet balance or wallet usage
+history. The plugin ships no local code and starts no local process. It only
+registers that remote connection, and you sign in with your own Novada account.
 
 Pages are fetched with a plain HTTP request made by Novada's server. The request
 identifies itself with one fixed User-Agent and does not run JavaScript. A page
@@ -20,14 +20,14 @@ read or in your Novada account.
 - `novada_extract` — Read one web page and return its main content as clean markdown.
 - `novada_crawl` — Read several pages under one site or section (up to 20 pages per call) and return each page's content.
 - `novada_map` — List a site's URLs from its sitemap and links (up to 100 per call) without reading the pages.
-- `novada_account` — Show your Novada account balance and plan.
+- `novada_account` — Show your Novada wallet balance, or your wallet usage history (recent transactions).
 
 ## Example prompts
 
 - "Read https://modelcontextprotocol.io/introduction and summarize it in five bullet points."
 - "Read up to 5 pages under https://modelcontextprotocol.io/docs and tell me what each page covers."
 - "List the pages on https://modelcontextprotocol.io and group them by section."
-- "Check my Novada account balance and plan."
+- "Check my Novada wallet balance and show my wallet usage history."
 
 ## Connect
 
@@ -76,8 +76,9 @@ also accepts the API key as a `Bearer` token in the `Authorization` header.
   credentials, so content that needs a login is not visible.
 - **Private addresses.** Only public `http` and `https` addresses are read.
   Private-network, loopback, and cloud-metadata addresses are refused.
-- **Too many requests.** Requests over the per-minute limit for your account are
-  refused with a message asking you to retry later.
+- **Too many requests.** The server limits how many calls each client IP address
+  can make per minute. Calls over the limit are refused with a rate-limit error
+  that includes how many seconds to wait before retrying.
 
 ## Network and data disclosure
 
