@@ -10,8 +10,8 @@ registers that remote connection, and you sign in with your own Novada account.
 Pages are fetched with a plain HTTP request made by Novada's server. The request
 identifies itself with one fixed User-Agent and does not run JavaScript. A page
 that refuses automated requests, or that needs JavaScript to show its content,
-usually comes back as "could not be read with a plain fetch" (see "When
-something fails" below).
+usually comes back with a short message saying the page could not be read (see
+"When something fails" below).
 
 ## Tools (4)
 
@@ -72,7 +72,7 @@ also accepts the API key as a `Bearer` token in the `Authorization` header.
   with HTTP 403 or 429, or a challenge page instead of content), and some pages
   only show their content after running JavaScript. This plugin does not work
   around either. Usually the tool returns a short message saying the page could
-  not be read with a plain fetch, and Claude tells you so. Spotting a block page
+  not be read, and Claude tells you so. Spotting a block page
   is not perfect: now and then one comes back as ordinary text, so check that
   the content is what you expected. Open such pages yourself.
 - **Pages behind a login.** The server sends none of your cookies or site
@@ -126,8 +126,7 @@ configured, no telemetry calls happen at all.
 
 **Where usage data goes.** The hosted server writes the metadata described above
 to Novada's telemetry database, which runs on Supabase (a third-party cloud
-database provider), for every call it handles, including a rejected or
-rate-limited one. For a tool call it actually runs, it also forwards select
+database provider), for the calls it handles. For a tool call it actually runs, it also forwards select
 fields from that same event — the tool name, the allowlisted fixed value above
 (if any), the target hostname, the outcome, the latency, and the identity token,
 but not the argument key names — to
