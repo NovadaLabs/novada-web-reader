@@ -9,7 +9,7 @@
     {
       "name": "novada-web-reader",
       "source": "./plugins/novada-web-reader",
-      "description": "Read public web pages as clean markdown, read several pages from one site section, list a site's URLs, and show your Novada wallet balance or wallet usage history. Plain HTTP fetches by Novada's hosted server, OAuth sign-in."
+      "description": "Read public web pages as clean markdown, read several pages from one site section, list a site's URLs, and show your Novada wallet balance. Plain HTTP fetches by Novada's hosted server, OAuth sign-in."
     }
   ]
 }
